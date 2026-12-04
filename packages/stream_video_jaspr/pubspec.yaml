@@ -1,0 +1,43 @@
+name: stream_video_jaspr
+description: >-
+  Experimental Jaspr UI components for Stream Video. Builds on the pure-Dart
+  stream_video client to render calls as real DOM in the browser.
+version: 0.1.0-dev.1
+publish_to: none
+repository: https://github.com/GetStream/stream-chat-jaspr
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  collection: ^1.19.0
+  jaspr: ^0.23.0
+  # The pure-Dart low level client, from GetStream/stream-video-flutter#1782,
+  # which removes Flutter from stream_video. Pinned to that pull request's head
+  # commit, not its branch, until stream_video is released without Flutter.
+  stream_video:
+    git:
+      url: https://github.com/GetStream/stream-video-flutter.git
+      path: packages/stream_video
+      ref: 0cfaee72c8d38257146ffd6964c3cb1e396a7702
+  # The browser WebRTC engine stream_video uses on web. Imported directly only
+  # to hand a track's MediaStream to a <video> element.
+  stream_dart_webrtc: ^1.0.0
+  universal_web: ^1.1.1
+
+# stream_video depends on these two by version, but they are not published on
+# pub.dev yet; they live in the same repository, at the same commit.
+dependency_overrides:
+  stream_dart_webrtc:
+    git:
+      url: https://github.com/GetStream/stream-video-flutter.git
+      path: webrtc/stream_dart_webrtc
+      ref: 0cfaee72c8d38257146ffd6964c3cb1e396a7702
+  stream_webrtc_interface:
+    git:
+      url: https://github.com/GetStream/stream-video-flutter.git
+      path: webrtc/stream_webrtc_interface
+      ref: 0cfaee72c8d38257146ffd6964c3cb1e396a7702
+
+dev_dependencies:
+  lints: ^6.0.0

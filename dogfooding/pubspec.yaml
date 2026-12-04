@@ -1,0 +1,38 @@
+name: stream_jaspr_dogfooding
+description: >-
+  Internal dogfooding app for Stream Video and Stream Chat on Jaspr, modelled on
+  the stream-video-flutter dogfooding app.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  http: ^1.1.0
+  jaspr: ^0.23.0
+  stream_chat_jaspr:
+    path: ../packages/stream_chat_jaspr
+  stream_video_jaspr:
+    path: ../packages/stream_video_jaspr
+  universal_web: ^1.1.1
+
+# Repeated from stream_video_jaspr: overrides only apply in the root package.
+dependency_overrides:
+  stream_dart_webrtc:
+    git:
+      url: https://github.com/GetStream/stream-video-flutter.git
+      path: webrtc/stream_dart_webrtc
+      ref: 0cfaee72c8d38257146ffd6964c3cb1e396a7702
+  stream_webrtc_interface:
+    git:
+      url: https://github.com/GetStream/stream-video-flutter.git
+      path: webrtc/stream_webrtc_interface
+      ref: 0cfaee72c8d38257146ffd6964c3cb1e396a7702
+
+dev_dependencies:
+  lints: ^6.0.0
+  # Used only by tool/dev.dart, the local build-and-serve script.
+  shelf: ^1.4.0
+  shelf_static: ^1.1.0
+  watcher: ^1.1.0
